@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090407">
+  <meta name="description" content="A private, luxury Happy New Year 2027 romantic surprise crafted for Varshini (#Rowdy).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232b0711'/%3E%3Cpath d='M32 50s-16-9.8-16-22.5C16 20.5 21 16 26.5 16c3.2 0 5.5 2 5.5 2s2.3-2 5.5-2C43 16 48 20.5 48 27.5 48 40.2 32 50 32 50z' fill='%23e891a8' stroke='%23ebd4a5' stroke-width='2'/%3E%3C/svg%3E">
+  <title>Happy New Year 2027, Varshini ✨</title>
+
+  <!-- Local Offline Fonts: Cormorant Garamond, Great Vibes & Plus Jakarta Sans -->
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Subtle Velvet Film Grain Texture -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Background 3D WebGL Canvas (Three.js Starfield & Rose-Gold Dust) -->
+  <canvas id="bg-three-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Interactive Fireworks & Sparkles Canvas -->
+  <canvas id="fireworks-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Hearts Layer -->
+  <div id="hearts-layer" class="hearts-layer" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       OPENING CURTAIN
+       ========================================================= -->
+  <div id="opening-screen" class="opening-screen" role="dialog" aria-modal="true" aria-labelledby="opening-title">
+    <div class="opening-glow" aria-hidden="true"></div>
+    <canvas id="opening-stars-canvas" class="opening-stars" aria-hidden="true"></canvas>
+
+    <div class="opening-content">
+      <p class="opening-kicker" id="opening-recipient-hint">A Midnight Gift For Varshini</p>
+      <div class="gold-divider opening-divider" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span></span>
+      </div>
+      <h2 id="opening-title" class="opening-title">I Have Something Special For You ❤️</h2>
+      <p class="opening-subtitle" id="opening-subtitle">Turn up your volume &amp; step into our 2027</p>
+
+      <button id="enter-btn" class="btn-enter" type="button">
+        <span class="btn-enter-glow" aria-hidden="true"></span>
+        <span class="btn-enter-label">Enter Our 2027</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY GLASS NAVIGATION
+       ========================================================= -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a href="#welcome" class="nav-brand" id="nav-brand">2027</a>
+      <div class="nav-links">
+        <a href="#welcome" class="nav-link active" data-section="welcome">Welcome</a>
+        <a href="#memories" class="nav-link" data-section="memories">Memories</a>
+        <a href="#letter" class="nav-link" data-section="letter">Letter</a>
+        <a href="#wishes" class="nav-link" data-section="wishes">Wishes</a>
+        <a href="#surprise" class="nav-link" data-section="surprise">Surprise</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main id="main-content" class="main-content">
+
+    <!-- 1. ROMANTIC WELCOME HERO -->
+    <section id="welcome" class="section hero-section" aria-labelledby="hero-heading">
+      <div class="hero-ambient-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-ambient-orb hero-orb-2" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <p class="eyebrow hero-stagger" id="hero-eyebrow">31 December 2026 &nbsp;·&nbsp; A New Chapter Begins</p>
+
+        <div class="recipient-block hero-stagger">
+          <span class="recipient-label">Especially For</span>
+          <div class="recipient-name" id="recipient-name">Varshini</div>
+          <span class="recipient-tag" id="recipient-tag">#Rowdy💖🫂</span>
+        </div>
+
+        <h1 id="hero-heading" class="hero-title hero-stagger">
+          Happy New Year 2027,<br>
+          <span class="hero-title-accent">My Love!</span>
+        </h1>
+
+        <p class="hero-message hero-stagger" id="opening-message">
+          I wanted to be the first to wish you this year, because my 2027 starts with you🫂... "New year, new hopes, new beginnings." ✨
+        </p>
+
+        <!-- Midnight Celebration Countdown / Elapsed Time -->
+        <div class="countdown-strip hero-stagger" id="countdown-strip" aria-live="polite">
+          <p class="countdown-caption" id="countdown-caption">Counting down to our 2027 midnight</p>
+          <div class="countdown-grid">
+            <div class="countdown-cell">
+              <span class="countdown-num" id="cd-days">00</span>
+              <span class="countdown-unit">Days</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-cell">
+              <span class="countdown-num" id="cd-hours">00</span>
+              <span class="countdown-unit">Hours</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-cell">
+              <span class="countdown-num" id="cd-minutes">00</span>
+              <span class="countdown-unit">Mins</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-cell">
+              <span class="countdown-num" id="cd-seconds">00</span>
+              <span class="countdown-unit">Secs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions hero-stagger">
+          <button type="button" class="btn-primary" id="btn-launch-fireworks">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+            <span>Light Up The Sky</span>
+          </button>
+          <a href="#letter" class="btn-secondary" id="btn-scroll-letter">
+            <span>Read My Letter</span>
+          </a>
+        </div>
+
+        <p class="tap-hint hero-stagger">Tap anywhere on the night sky for fireworks &amp; floating hearts</p>
+      </div>
+    </section>
+
+    <!-- 2. OUR MEMORIES GALLERY -->
+    <section id="memories" class="section memories-section" aria-labelledby="memories-heading">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="eyebrow">Moments Kept Forever</p>
+          <h2 id="memories-heading" class="section-title">Our Memories</h2>
+          <p class="section-subtitle">
+            Every laugh, every late-night talk, every quiet smile — tap any frame to view it closely or replace it with our own favorite photos.
+          </p>
+        </div>
+
+        <div class="gallery-toolbar reveal-up">
+          <label class="btn-toolbar" for="gallery-upload-input" id="gallery-add-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span>Add Your Photo</span>
+          </label>
+          <input type="file" id="gallery-upload-input" accept="image/*" class="sr-only" multiple>
+          <button type="button" class="btn-toolbar btn-toolbar-subtle" id="gallery-reset-btn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            <span>Reset Gallery</span>
+          </button>
+        </div>
+
+        <div class="memories-grid" id="memories-grid" role="list">
+          <!-- Dynamically populated by js/gallery.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MY FEELINGS FOR YOU (LOVE LETTER) -->
+    <section id="letter" class="section letter-section" aria-labelledby="letter-heading">
+      <div class="container container-narrow">
+        <div class="section-header reveal-up">
+          <p class="eyebrow">Straight From My Heart</p>
+          <h2 id="letter-heading" class="section-title">My Feelings For You</h2>
+        </div>
+
+        <article class="letter-folio reveal-up" id="letter-folio">
+          <div class="letter-corner lc-tl" aria-hidden="true"></div>
+          <div class="letter-corner lc-tr" aria-hidden="true"></div>
+          <div class="letter-corner lc-bl" aria-hidden="true"></div>
+          <div class="letter-corner lc-br" aria-hidden="true"></div>
+
+          <div class="letter-top-meta">
+            <span class="letter-date" id="letter-date">New Year's Eve · 2026 → 2027</span>
+            <div class="letter-wax-mini" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <span class="letter-to" id="letter-to">To: Rowdy</span>
+          </div>
+
+          <div class="letter-progress-track" aria-hidden="true">
+            <div class="letter-progress-fill" id="letter-progress-fill"></div>
+          </div>
+
+          <div class="letter-body" id="letter-body" aria-live="polite">
+            <span id="typewriter-target"></span><span class="typewriter-cursor" id="typewriter-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <div class="letter-signature" id="letter-signature">
+            <span class="sig-label">Forever yours,</span>
+            <span class="sig-name" id="letter-sender-name">#your's idiot🫂</span>
+          </div>
+
+          <div class="letter-controls">
+            <button type="button" class="btn-toolbar" id="letter-reveal-btn">Reveal Full Letter</button>
+            <button type="button" class="btn-toolbar btn-toolbar-subtle" id="letter-replay-btn">Replay Typewriter</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. NEW YEAR WISHES & PROMISES -->
+    <section id="wishes" class="section wishes-section" aria-labelledby="wishes-heading">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="eyebrow">For Every Tomorrow Ahead</p>
+          <h2 id="wishes-heading" class="section-title">New Year Wishes For You</h2>
+          <p class="section-subtitle">
+            Four blessings I carry in my prayers as 2027 begins — tap any card to release a wish into the sky.
+          </p>
+        </div>
+
+        <div class="wishes-grid" id="wishes-grid">
+          <!-- Populated cleanly from js/config.js -->
+        </div>
+
+        <!-- Promises Block -->
+        <div class="promises-block reveal-up" id="promises-block">
+          <div class="gold-divider promises-divider" aria-hidden="true">
+            <span></span>
+            <span class="divider-word">My Promises For 2027</span>
+            <span></span>
+          </div>
+
+          <div class="promises-list" id="promises-list">
+            <!-- Populated from js/config.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FINAL SURPRISE (ENVELOPE REVEAL) -->
+    <section id="surprise" class="section surprise-section" aria-labelledby="surprise-heading">
+      <div class="container container-narrow">
+        <div class="section-header reveal-up">
+          <p class="eyebrow">One Last Secret</p>
+          <h2 id="surprise-heading" class="section-title">Your Final Surprise</h2>
+          <p class="section-subtitle" id="surprise-prompt">
+            Break the wax seal and open this envelope when you're ready for my last midnight wish.
+          </p>
+        </div>
+
+        <div class="envelope-stage reveal-up">
+          <div class="envelope-wrapper" id="envelope-wrapper" role="button" tabindex="0" aria-expanded="false" aria-label="Open final surprise envelope">
+            <div class="envelope-glow" aria-hidden="true"></div>
+
+            <div class="envelope-back"></div>
+
+            <div class="envelope-letter-preview" aria-hidden="true">
+              <div class="preview-ornament"></div>
+              <p class="preview-script">For Varshini</p>
+              <span class="preview-line"></span>
+              <span class="preview-line short"></span>
+            </div>
+
+            <div class="envelope-front">
+              <div class="env-flap-left"></div>
+              <div class="env-flap-right"></div>
+              <div class="env-flap-bottom"></div>
+            </div>
+
+            <div class="envelope-flap-top" id="envelope-flap-top"></div>
+
+            <button type="button" class="wax-seal" id="wax-seal" aria-label="Break wax seal to reveal surprise">
+              <span class="wax-seal-ring"></span>
+              <span class="wax-seal-monogram" id="wax-seal-monogram">V</span>
+            </button>
+          </div>
+
+          <p class="envelope-tap-cue" id="envelope-tap-cue">Tap the golden seal to open</p>
+        </div>
+
+        <!-- Revealed Final Personal Message -->
+        <div class="final-reveal-card" id="final-reveal-card" aria-hidden="true">
+          <div class="final-card-inner">
+            <p class="final-eyebrow">Midnight Promise · 2027</p>
+            <div class="final-message-lines" id="final-message-lines">
+              <!-- Populated from js/config.js -->
+            </div>
+
+            <div class="gold-divider final-divider" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span></span>
+            </div>
+
+            <p class="final-closing" id="final-closing">
+              Every new year, every new dream, I want you by my side. Forever Yours ❤️
+            </p>
+
+            <p class="final-signature" id="final-signature">#your's idiot🫂</p>
+
+            <div class="final-actions">
+              <button type="button" class="btn-primary" id="btn-final-love-burst">
+                <span>Celebrate Us</span>
+              </button>
+              <button type="button" class="btn-secondary" id="btn-replay-envelope">
+                <span>Close Envelope</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">Crafted with all my heart for <span id="footer-recipient">Varshini (#Rowdy💖🫂)</span></p>
+      <p class="footer-sign">Always, <span id="footer-sender">#your's idiot🫂</span> &nbsp;·&nbsp; <a href="#welcome" class="footer-top-link">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING MUSIC PLAYER ("Kabil Tharif Tu")
+       ========================================================= -->
+  <div class="music-widget" id="music-widget">
+    <div class="music-panel" id="music-panel" aria-hidden="true">
+      <div class="music-panel-header">
+        <div>
+          <p class="music-panel-label">Now Playing</p>
+          <p class="music-panel-title" id="music-panel-title">Kabil Tharif Tu</p>
+          <p class="music-panel-mode" id="music-panel-mode">Romantic Ambient Melody</p>
+        </div>
+        <button type="button" class="music-close-btn" id="music-close-btn" aria-label="Close music settings">&times;</button>
+      </div>
+
+      <div class="music-volume-row">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <input type="range" id="music-volume" min="0" max="1" step="0.02" value="0.65" aria-label="Music volume">
+      </div>
+
+      <label class="music-upload-btn" for="audio-file-input">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+        <span>Choose "Kabil Tharif Tu" MP3</span>
+      </label>
+      <input type="file" id="audio-file-input" accept="audio/*" class="sr-only">
+      <p class="music-hint">
+        Drop <code>kabil-tharif-tu.mp3</code> into <code>assets/audio/</code> or select it from your phone above to play the original song.
+      </p>
+    </div>
+
+    <div class="music-pill">
+      <button type="button" class="music-play-btn" id="music-toggle-btn" aria-label="Play background music">
+        <svg id="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <svg id="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="hidden" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      </button>
+
+      <button type="button" class="music-info-btn" id="music-settings-btn" aria-expanded="false" aria-controls="music-panel">
+        <span class="music-track-name" id="music-track-name">Kabil Tharif Tu</span>
+        <span class="music-eq" id="music-eq" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL (OUR MEMORIES)
+       ========================================================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo view">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <div class="lightbox-content">
+      <div class="lightbox-image-wrap">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <div class="lightbox-meta">
+        <div>
+          <p class="lightbox-date" id="lightbox-date"></p>
+          <p class="lightbox-caption" id="lightbox-caption"></p>
+        </div>
+        <div class="lightbox-actions">
+          <label class="btn-toolbar" for="lightbox-replace-input">Replace Photo</label>
+          <input type="file" id="lightbox-replace-input" accept="image/*" class="sr-only">
+          <button type="button" class="btn-toolbar btn-toolbar-subtle" id="lightbox-edit-caption-btn">Edit Caption</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Hidden file input for single card photo replacement -->
+  <input type="file" id="card-replace-input" accept="image/*" class="sr-only">
+
+  <!-- Local Offline Libraries (Three.js, GSAP, ScrollTrigger) -->
+  <script src="vendor/three.min.js" defer></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+
+  <!-- App Scripts -->
+  <script src="js/config.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
