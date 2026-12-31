@@ -1,16 +1,16 @@
 /**
  * ==========================================================
- *  AUDIO ENGINE — "Kabil Tharif Tu"
+ *  AUDIO ENGINE — "Kabile Tareef Tu"
  *  Supports:
- *   1. Bundled MP3 at config.music.src (assets/audio/kabil-tharif-tu.mp3)
+ *   1. Bundled MP3 at config.music.src (assets/audio/Kabile-Tareef-Tu.mp3)
  *   2. User-selected MP3/audio file from Android phone/computer
  *   3. Lush romantic Web Audio API piano/music-box ambient fallback
  * ==========================================================
  */
 (function () {
   const cfg = (window.SITE_CONFIG && window.SITE_CONFIG.music) || {
-    title: "Kabil Tharif Tu",
-    src: "assets/audio/kabil-tharif-tu.mp3",
+    title: "Kabile Tareef Tu",
+    src: "assets/audio/Kabile-Tareef-Tu.mp3",
     defaultVolume: 0.65
   };
 
@@ -22,11 +22,13 @@
       this.volume = cfg.defaultVolume ?? 0.65;
       this.audioEl.volume = this.volume;
 
-      this.mode = "ambient"; // "file" | "ambient"
+      this.mode = cfg.src ? "file" : "ambient"; // "file" | "ambient"
       this.isPlaying = false;
       this.customObjectUrl = null;
-      this.hasCheckedBundled = false;
-      this.bundledAvailable = false;
+      this.bundledAvailable = Boolean(cfg.src);
+      if (this.bundledAvailable) {
+        this.audioEl.src = cfg.src;
+      }
 
       // Web Audio ambient state
       this.ctx = null;
@@ -44,7 +46,7 @@
       this.melodyPattern = [0, 2, 4, 3, 1, 2, 3, 4];
 
       this.bindUI();
-      this.probeBundledAudio();
+      this.updateLabels();
     }
 
     bindUI() {
@@ -98,6 +100,9 @@
           this.mode = "ambient";
           this.bundledAvailable = false;
           this.updateLabels();
+          if (this.isPlaying) {
+            this.startAmbient();
+          }
         }
       });
     }
@@ -106,24 +111,6 @@
       this.panel?.classList.remove("is-open");
       this.settingsBtn?.setAttribute("aria-expanded", "false");
       this.panel?.setAttribute("aria-hidden", "true");
-    }
-
-    async probeBundledAudio() {
-      if (this.hasCheckedBundled || !cfg.src) return;
-      this.hasCheckedBundled = true;
-      try {
-        const res = await fetch(cfg.src, { method: "HEAD" });
-        if (res.ok) {
-          this.bundledAvailable = true;
-          this.audioEl.src = cfg.src;
-          this.mode = "file";
-          this.updateLabels();
-        }
-      } catch {
-        // Offline or file not placed yet — ambient fallback remains ready seamlessly
-        this.mode = "ambient";
-        this.updateLabels();
-      }
     }
 
     loadLocalFile(file) {

@@ -11,25 +11,25 @@ new-year-2027/
 │   └── style.css       # Romantic luxury design system (black, burgundy, rose pink, pearl white, gold)
 ├── js/
 │   ├── config.js       # ⭐ Easy customization for names, letter, promises, wishes, photos & song
-│   ├── audio.js        # Background music player (supports "Kabil Tharif Tu" MP3 + romantic ambient fallback)
+│   ├── audio.js        # Background music player (supports "Kabile Tareef Tu" MP3 + romantic ambient fallback)
 │   ├── effects.js      # Three.js 3D starfield, twinkling opening stars, heart fireworks & floating hearts
 │   ├── gallery.js      # Interactive photo gallery with upload, replace, caption edit & lightbox swipe
 │   └── app.js          # Opening curtain, countdown, grapheme-safe typewriter & 3D wax-seal envelope
 └── assets/
     ├── images/         # Curated romantic gallery imagery (memory-1.jpg .. memory-6.jpg)
-    └── audio/          # Place your kabil-tharif-tu.mp3 file here
+    └── audio/          # Bundled Kabile-Tareef-Tu.mp3 song file
 ```
 
-## How to Add "Kabil Tharif Tu" Background Song
+## How to Add "Kabile Tareef Tu" Background Song
 
 You have two effortless options:
 
 1. **Bundle it permanently (recommended before sharing the link):**
-   - Put the MP3 file inside `assets/audio/` and name it **`kabil-tharif-tu.mp3`**.
+   - Put the MP3 file inside `assets/audio/` and name it **`Kabile-Tareef-Tu.mp3`**.
    - The website detects it automatically and plays it when she taps **Enter Our 2027**!
 2. **Pick it live from your phone:**
-   - Tap the **Kabil Tharif Tu** floating music pill in the bottom-right corner.
-   - Tap **Choose "Kabil Tharif Tu" MP3** and select the file from your Android device.
+   - Tap the **Kabile Tareef Tu** floating music pill in the bottom-right corner.
+   - Tap **Choose "Kabile Tareef Tu" MP3** and select the file from your Android device.
 
 If no MP3 is added yet, a soft romantic piano / music-box ambient melody plays smoothly so the experience never feels silent or broken.
 

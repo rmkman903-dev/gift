@@ -29,11 +29,11 @@ window.SITE_CONFIG = {
   // Countdown target (New Year 2027 midnight in local timezone)
   countdownTargetISO: "2027-01-01T00:00:00",
 
-  // Background Music ("Kabil Tharif Tu")
+  // Background Music ("Kabile Tareef Tu")
   music: {
-    title: "Kabil Tharif Tu",
-    // Place your MP3 file at this path OR upload it live from the music player!
-    src: "assets/audio/kabil-tharif-tu.mp3",
+    title: "Kabile Tareef Tu",
+    // Bundled MP3 path (or upload another song live from the music player!)
+    src: "assets/audio/Kabile-Tareef-Tu.mp3",
     defaultVolume: 0.65
   },
 
